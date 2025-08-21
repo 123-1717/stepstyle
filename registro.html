@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+       
+        <center>
+            <img src="img/logo.jpeg" width="250" height="250" alt="logo de pagina">
+        </center>
+
+        <div class="barras">
+            <button onclick="abrir_cerrar_menu()" class="boton_menu" id="x">☰</button>
+        </div>
+        <b><center><h1>STEPSTLYLE</h1></center></b>
+ <center><h2>MODA Y ESTILO EN TU PASO</h2></center>
+    </header>
+    
+    <nav id="menu" class="desplegable">
+        <ul>
+            <li><a href="index.html">INICIO</a></li>
+             <li><a href="nosotros.html">NOSOTROS</a></li>
+              <li><a href="mujer.html">ZAPATOS DE MUJER</a></li>
+               <li><a href="hombre.html">ZAPATOS DE HOMBRE</a></li>
+                <li><a href="unisex.html"> ZAPATO DE NIÑO/NIÑA</a></li>
+                 <li><a href="registro.html">REGISTRATE</a></li>
+        </ul>
+    </nav>
+
+       </header>
+       <Script src="main.js"></Script>
+
+     <main>
+    <form id="registro-form">
+    <h2>Formulario de Registro</h2>
+
+    <label>Nombre:</label>
+    <input type="text" name="nombre" required />
+
+    <label>Apellido:</label>
+    <input type="text" name="apellido" required />
+
+    <label>Dirección:</label>
+    <input type="text" name="direccion" required />
+
+    <label>Sexo:</label>
+    <input type="radio" name="sexo" value="MASCULINO" /> MASCULINO
+    <input type="radio" name="sexo" value="FEMENINO" /> FEMENINO
+    <input type="radio" name="sexo" value="OTROS" /> OTROS
+
+    <label>RANGO DE EDAD:</label>
+    <select name="edad" required>
+      <option value="">Seleccione una opción</option>
+      <option value="Menor de 18">Menor de 18 años</option>
+      <option value="18-25">18 a 25 años</option>
+      <option value="26-35">26 a 35 años</option>
+      <option value="36-50">36 a 50 años</option>
+      <option value="51-65">51 a 65 años</option>
+      <option value="Mayor de 65">Más de 65 años</option>
+    </select>
+
+    <label>Fecha de Nacimiento:</label>
+    <input type="text" name="fecha_nacimiento" placeholder="dd/mm/aaaa" required />
+
+    <label>Email:</label>
+    <input type="email" name="email" required />
+
+    <label>Comentarios:</label>
+    <textarea name="comentarios" rows="4"></textarea>
+
+    <button type="submit">Enviar Registro</button>
+  </form>
+
+  <!-- EmailJS SDK -->
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    emailjs.init("Hoe_W4Ku5TshEidkw"); // Tu clave pública
+
+    const form = document.getElementById("registro-form");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      emailjs.sendForm("service_uu7ktx8", "template_wh0v7xw", form)
+        .then(function () {
+          alert("¡Registro enviado con éxito!");
+          form.reset();
+        })
+        .catch(function (error) {
+          alert("Error al enviar el registro: " + error.text);
+        });
+    });
+  });
+</script>
+<footer style="background-color:#1f1f1f; color:white; text-align:center; padding:20px; margin-top:20px;">
+        <p><i>"Camina con estilo, deja huella en cada paso."</i></p>
+        <p>Creado por: <b>Sherlyn Valery Pinto Ramírez</b></p>
+        <p>📧 valerypinto33@gmail.com | 📱 59391655</p>
+    </footer>
+
+</body>
+</html>
+    
